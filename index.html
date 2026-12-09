@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f6f3">
+  <meta name="description" content="查询中国大陆放假调休安排、农历、传统节日与二十四节气。">
+  <title>节假日日历</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./assets/style.css">
+  <script defer src="./assets/vendor/lunar.js"></script>
+  <script defer src="./assets/holidays.js"></script>
+  <script defer src="./assets/calendar.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="./"><span class="brand-mark" aria-hidden="true"><i></i></span> 节假日日历</a>
+      <span class="locale"><i aria-hidden="true"></i> 中国大陆 · 北京时间</span>
+    </div>
+  </header>
+
+  <main class="shell">
+    <div class="intro">
+      <div>
+        <h1>节假日日历</h1>
+        <p>查农历、看节气，提前安排放假与调休。</p>
+      </div>
+      <div class="view-switch" role="group" aria-label="日历视图">
+        <button type="button" data-view="month" aria-pressed="false">月视图</button>
+        <button type="button" data-view="year" aria-pressed="true">全年视图</button>
+      </div>
+    </div>
+
+    <div id="calendar-layout" class="calendar-layout">
+      <section class="panel calendar-panel" aria-label="日历">
+        <div class="toolbar">
+          <div class="period">
+            <label class="picker"><span class="sr-only">年份</span><select id="year"></select></label>
+            <label class="picker" id="month-picker"><span class="sr-only">月份</span><select id="month"></select></label>
+          </div>
+          <div class="navigation">
+            <button type="button" class="step" id="previous"><i class="chevron left" aria-hidden="true"></i></button>
+            <button type="button" class="step" id="next"><i class="chevron right" aria-hidden="true"></i></button>
+            <button type="button" class="today-button" id="today">回到今天</button>
+          </div>
+        </div>
+        <div id="year-selection" class="year-selection" aria-live="polite" aria-atomic="true" hidden></div>
+        <div id="calendar" aria-live="off"></div>
+        <div class="legend" aria-label="日历图例">
+          <span><i class="tag off">休</i> 放假</span>
+          <span><i class="tag work">班</i> 补班</span>
+          <span><i class="today-marker"></i> 今天</span>
+        </div>
+      </section>
+
+      <aside id="side" aria-label="日期详情与近期假期">
+        <section class="date-panel" id="details" aria-live="polite" aria-atomic="true"></section>
+        <section class="panel upcoming-panel" id="upcoming" aria-labelledby="upcoming-title"></section>
+      </aside>
+    </div>
+
+    <section class="panel schedule-panel" aria-labelledby="schedule-title">
+      <div class="schedule-heading">
+        <h2 id="schedule-title"></h2>
+        <div id="sources" class="sources"></div>
+      </div>
+      <div id="schedule"></div>
+    </section>
+
+    <noscript><p>请启用 JavaScript 以查看日历。</p></noscript>
+  </main>
+
+  <footer class="shell site-footer"><span>放假调休安排以国务院办公厅发布的通知为准</span></footer>
+</body>
+</html>
